@@ -1,59 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Task Log</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8" />
+    <title>Task Log</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Month font (elegant, journal-like) -->
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Inter:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Italianno&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-  <link rel="stylesheet" href="style.css" />
-</head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
-  <main class="page">
-<header class="month-header">    
-  <button id="prevMonth" aria-label="Previous month">
-    <i data-lucide="chevron-left"></i>  </button>
+  <body>
+    <main class="page">
+      <header class="month-header">
+        <button id="prevMonth" aria-label="Previous month">
+          <i data-lucide="chevron-left"></i>
+        </button>
 
-  <div class="month-title">
-    <span id="monthName"></span>
-    <span id="yearName"></span>
-  </div>
-  <button id="nextMonth" aria-label="Next month">
-      <i data-lucide="chevron-right"></i>
-    </button>
+        <div class="month-title">
+          <span id="monthName"></span>
+          <span id="yearName"></span>
+        </div>
+        <button id="nextMonth" aria-label="Next month">
+          <i data-lucide="chevron-right"></i>
+        </button>
 
-  <div class="month-actions">
-    
+        <div class="month-actions">
+          <button id="todayBtn" aria-label="Go to today">
+            <i data-lucide="calendar-days"></i>
+          </button>
+        </div>
+        <!-- HABIT SETTINGS -->
+        <div class="habit-settings">
+          <button
+            id="habitSettingsBtn"
+            aria-label="View and edit habits"
+            title="Habit settings"
+          >
+            <i data-lucide="book-check"></i>
+          </button>
+        </div>
+      </header>
 
-    
+      <section id="logGrid" class="log-grid"></section>
+    </main>
 
-    <button id="todayBtn" aria-label="Go to today">
-      <i data-lucide="calendar-days"></i>
-    </button>
-  </div>
-</header>
+    <!-- HABIT SETTINGS POPUP -->
+    <dialog id="habitDialog" class="habit-dialog">
+      <div class="habit-dialog-header">
+        <div>
+          <h3>Habit tracker</h3>
+          <p>Customize your three habits</p>
+        </div>
 
+        <button id="closeHabitDialog" aria-label="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
 
+      <div class="habit-fields">
+        <label>
+          <span class="habit-color pink"></span>
+          Habit 1
+          <input
+            type="text"
+            id="habitName1"
+            maxlength="20"
+            placeholder="Cooking"
+          />
+        </label>
 
-    <section id="logGrid" class="log-grid"></section>
+        <label>
+          <span class="habit-color purple"></span>
+          Habit 2
+          <input
+            type="text"
+            id="habitName2"
+            maxlength="20"
+            placeholder="Reading"
+          />
+        </label>
 
-  </main>
+        <label>
+          <span class="habit-color mint"></span>
+          Habit 3
+          <input type="text" id="habitName3" maxlength="20" placeholder="Gym" />
+        </label>
+      </div>
 
-  <script src="script.js"></script>
-  <script>lucide.createIcons();</script>
-</body>
+      <p class="habit-dialog-note">
+        You can rename these habits anytime. Three habits are supported.
+      </p>
+
+      <div class="habit-dialog-actions">
+        <button id="cancelHabitChanges">Cancel</button>
+        <button id="saveHabitChanges">Save changes</button>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
 </html>
