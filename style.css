@@ -255,6 +255,7 @@ body {
   position: relative;
 
   overflow: hidden;
+  --row-unit: clamp(12px, calc((100dvh - 125px) / var(--day-rows, 16)), 48px);
 }
 
 /* Centre divider */
@@ -439,6 +440,27 @@ body {
 
   color: #777;
   text-align: center;
+}
+
+/* Dynamic sizing based on available calendar height */
+
+@media (min-width: 769px) {
+  .log-week {
+    font-size: clamp(9px, calc(var(--row-unit) * 0.58), 12px);
+  }
+
+  .log-date {
+    font-size: clamp(9px, calc(var(--row-unit) * 0.62), 13px);
+  }
+
+  .log-input {
+    font-size: clamp(9px, calc(var(--row-unit) * 0.62), 13px);
+  }
+
+  .habit-dot {
+    width: clamp(12px, calc(var(--row-unit) * 1.05), 25px);
+    height: clamp(12px, calc(var(--row-unit) * 1.05), 25px);
+  }
 }
 
 /* DESCRIPTION */
@@ -762,21 +784,24 @@ body {
 
   /* Divider after weekday and date */
 
-  .log-grid::after {
-    content: "";
+  /* Continuous vertical divider after the date */
 
-    position: absolute;
+  .log-row .log-date {
+    height: 100%;
 
-    left: 54px;
-    top: 30px;
-    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    width: 1px;
+    border-right: 1px solid rgba(100, 95, 85, 0.13);
+  }
 
-    background: rgba(100, 95, 85, 0.13);
+  /* Divider through the habit header */
 
-    pointer-events: none;
-    z-index: 3;
+  .habit-heading > span:nth-child(2) {
+    height: 100%;
+
+    border-right: 1px solid rgba(100, 95, 85, 0.13);
   }
 
   .habit-heading {
@@ -820,5 +845,25 @@ body {
   .habit-dot {
     width: 18px;
     height: 18px;
+  }
+}
+
+/* ==================================================
+   DYNAMIC DESKTOP HABIT CIRCLE SIZE
+================================================== */
+
+@media (min-width: 769px) {
+  .habit-dot {
+    width: clamp(
+      10px,
+      calc((100dvh - 125px) / var(--day-rows, 16) * 1.05),
+      25px
+    );
+
+    height: clamp(
+      10px,
+      calc((100dvh - 125px) / var(--day-rows, 16) * 1.05),
+      25px
+    );
   }
 }
